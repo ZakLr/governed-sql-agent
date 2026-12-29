@@ -10,5 +10,6 @@ jobs:
           python-version: "3.12"
       - run: pip install -e ".[dev]"
       - run: pytest -q
+      - run: python -m governed_sql.warehouse
       - run: python bench/run_policy.py
       - run: python demo.py
