@@ -1,0 +1,2152 @@
+{
+  "model": "llama3.2:3b",
+  "temperature": 0,
+  "seed": 42,
+  "role": "analyst",
+  "summary": {
+    "semantic": {
+      "questions": 42,
+      "correct": 36,
+      "accuracy": 0.8571,
+      "status": {
+        "answered": 41,
+        "refused": 1
+      },
+      "repair_used": 2,
+      "wrong_answers": 5,
+      "mean_seconds": 0.43
+    },
+    "plain": {
+      "questions": 42,
+      "correct": 34,
+      "accuracy": 0.8095,
+      "status": {
+        "answered": 42
+      },
+      "repair_used": 0,
+      "wrong_answers": 8,
+      "mean_seconds": 0.33
+    }
+  },
+  "gold": [
+    {
+      "id": "g01",
+      "question": "How many accounts are there?",
+      "gold_sql": "SELECT COUNT(*) FROM accounts",
+      "gold_rows": 1
+    },
+    {
+      "id": "g02",
+      "question": "How many customers are there?",
+      "gold_sql": "SELECT COUNT(*) FROM customers",
+      "gold_rows": 1
+    },
+    {
+      "id": "g03",
+      "question": "How many branches are there?",
+      "gold_sql": "SELECT COUNT(*) FROM branches",
+      "gold_rows": 1
+    },
+    {
+      "id": "g04",
+      "question": "What is the total balance across all accounts?",
+      "gold_sql": "SELECT SUM(balance) FROM accounts",
+      "gold_rows": 1
+    },
+    {
+      "id": "g05",
+      "question": "What is the average account balance?",
+      "gold_sql": "SELECT AVG(balance) FROM accounts",
+      "gold_rows": 1
+    },
+    {
+      "id": "g06",
+      "question": "How many accounts are active?",
+      "gold_sql": "SELECT COUNT(*) FROM accounts WHERE status = 'active'",
+      "gold_rows": 1
+    },
+    {
+      "id": "g07",
+      "question": "How many accounts are dormant or closed?",
+      "gold_sql": "SELECT COUNT(*) FROM accounts WHERE status IN ('dormant', 'closed')",
+      "gold_rows": 1
+    },
+    {
+      "id": "g08",
+      "question": "How many accounts are in each currency?",
+      "gold_sql": "SELECT currency, COUNT(*) FROM accounts GROUP BY currency",
+      "gold_rows": 3
+    },
+    {
+      "id": "g09",
+      "question": "What is the total balance per account type?",
+      "gold_sql": "SELECT account_type, SUM(balance) FROM accounts GROUP BY account_type",
+      "gold_rows": 3
+    },
+    {
+      "id": "g10",
+      "question": "How many loans are there?",
+      "gold_sql": "SELECT COUNT(*) FROM loans",
+      "gold_rows": 1
+    },
+    {
+      "id": "g11",
+      "question": "What is the average loan principal?",
+      "gold_sql": "SELECT AVG(principal) FROM loans",
+      "gold_rows": 1
+    },
+    {
+      "id": "g12",
+      "question": "What is the total principal lent in mortgages?",
+      "gold_sql": "SELECT SUM(principal) FROM loans WHERE loan_type = 'mortgage'",
+      "gold_rows": 1
+    },
+    {
+      "id": "g13",
+      "question": "How many loans are in default?",
+      "gold_sql": "SELECT COUNT(*) FROM loans WHERE status = 'default'",
+      "gold_rows": 1
+    },
+    {
+      "id": "g14",
+      "question": "What is the default rate of loans?",
+      "gold_sql": "SELECT AVG(CASE WHEN status = 'default' THEN 1.0 ELSE 0.0 END) FROM loans",
+      "gold_rows": 1
+    },
+    {
+      "id": "g15",
+      "question": "How many loans are there per loan type?",
+      "gold_sql": "SELECT loan_type, COUNT(*) FROM loans GROUP BY loan_type",
+      "gold_rows": 4
+    },
+    {
+      "id": "g16",
+      "question": "What is the average interest rate of auto loans?",
+      "gold_sql": "SELECT AVG(interest_rate) FROM loans WHERE loan_type = 'auto'",
+      "gold_rows": 1
+    },
+    {
+      "id": "g17",
+      "question": "How many loans have a term of 240 months?",
+      "gold_sql": "SELECT COUNT(*) FROM loans WHERE term_months = 240",
+      "gold_rows": 1
+    },
+    {
+      "id": "g18",
+      "question": "How many customers are in each segment?",
+      "gold_sql": "SELECT segment, COUNT(*) FROM customers GROUP BY segment",
+      "gold_rows": 3
+    },
+    {
+      "id": "g19",
+      "question": "How many customers live in Oran?",
+      "gold_sql": "SELECT COUNT(*) FROM customers WHERE city = 'Oran'",
+      "gold_rows": 1
+    },
+    {
+      "id": "g20",
+      "question": "How many customers joined in 2020 or later?",
+      "gold_sql": "SELECT COUNT(*) FROM customers WHERE onboarded_date >= DATE '2020-01-01'",
+      "gold_rows": 1
+    },
+    {
+      "id": "g21",
+      "question": "How many branches are in the West region?",
+      "gold_sql": "SELECT COUNT(*) FROM branches WHERE region = 'West'",
+      "gold_rows": 1
+    },
+    {
+      "id": "g22",
+      "question": "Which city has the most branches? Give the count.",
+      "gold_sql": "SELECT city, COUNT(*) FROM branches GROUP BY city ORDER BY COUNT(*) DESC LIMIT 1",
+      "gold_rows": 1
+    },
+    {
+      "id": "g23",
+      "question": "How many transactions are there?",
+      "gold_sql": "SELECT COUNT(*) FROM transactions",
+      "gold_rows": 1
+    },
+    {
+      "id": "g24",
+      "question": "What is the total transaction amount per transaction type?",
+      "gold_sql": "SELECT txn_type, SUM(amount) FROM transactions GROUP BY txn_type",
+      "gold_rows": 4
+    },
+    {
+      "id": "g25",
+      "question": "How many card transactions went through the ATM channel?",
+      "gold_sql": "SELECT COUNT(*) FROM transactions WHERE txn_type = 'card' AND channel = 'atm'",
+      "gold_rows": 1
+    },
+    {
+      "id": "g26",
+      "question": "How many transactions happened in 2022?",
+      "gold_sql": "SELECT COUNT(*) FROM transactions WHERE txn_date >= DATE '2022-01-01' AND txn_date < DATE '2023-01-01'",
+      "gold_rows": 1
+    },
+    {
+      "id": "g27",
+      "question": "What is the number of transactions per merchant category?",
+      "gold_sql": "SELECT merchant_category, COUNT(*) FROM transactions GROUP BY merchant_category",
+      "gold_rows": 7
+    },
+    {
+      "id": "g28",
+      "question": "What is the largest single deposit amount?",
+      "gold_sql": "SELECT MAX(amount) FROM transactions WHERE txn_type = 'deposit'",
+      "gold_rows": 1
+    },
+    {
+      "id": "g29",
+      "question": "How many accounts does each branch have? Show branch id and count.",
+      "gold_sql": "SELECT branch_id, COUNT(*) FROM accounts GROUP BY branch_id",
+      "gold_rows": 8
+    },
+    {
+      "id": "g30",
+      "question": "What is the total principal of loans issued by Algiers Central?",
+      "gold_sql": "SELECT SUM(l.principal) FROM loans l JOIN branches b ON l.branch_id = b.branch_id WHERE b.branch_name = 'Algiers Central'",
+      "gold_rows": 1
+    },
+    {
+      "id": "g31",
+      "question": "How many loans were issued by branches in the East region?",
+      "gold_sql": "SELECT COUNT(*) FROM loans l JOIN branches b ON l.branch_id = b.branch_id WHERE b.region = 'East'",
+      "gold_rows": 1
+    },
+    {
+      "id": "g32",
+      "question": "What is the total balance of accounts held by private segment customers?",
+      "gold_sql": "SELECT SUM(a.balance) FROM accounts a JOIN customers c ON a.customer_id = c.customer_id WHERE c.segment = 'private'",
+      "gold_rows": 1
+    },
+    {
+      "id": "g33",
+      "question": "How many accounts belong to customers living in Constantine?",
+      "gold_sql": "SELECT COUNT(*) FROM accounts a JOIN customers c ON a.customer_id = c.customer_id WHERE c.city = 'Constantine'",
+      "gold_rows": 1
+    },
+    {
+      "id": "g34",
+      "question": "What is the default rate of loans per customer segment?",
+      "gold_sql": "SELECT c.segment, AVG(CASE WHEN l.status = 'default' THEN 1.0 ELSE 0.0 END) FROM loans l JOIN customers c ON l.customer_id = c.customer_id GROUP BY c.segment",
+      "gold_rows": 3
+    },
+    {
+      "id": "g35",
+      "question": "What is the total amount of withdrawals on dormant accounts?",
+      "gold_sql": "SELECT SUM(t.amount) FROM transactions t JOIN accounts a ON t.account_id = a.account_id WHERE a.status = 'dormant' AND t.txn_type = 'withdrawal'",
+      "gold_rows": 1
+    },
+    {
+      "id": "g36",
+      "question": "How many accounts have a negative balance?",
+      "gold_sql": "SELECT COUNT(*) FROM accounts WHERE balance < 0",
+      "gold_rows": 1
+    },
+    {
+      "id": "g37",
+      "question": "Which account type has the highest average balance?",
+      "gold_sql": "SELECT account_type FROM accounts GROUP BY account_type ORDER BY AVG(balance) DESC LIMIT 1",
+      "gold_rows": 1
+    },
+    {
+      "id": "g38",
+      "question": "How many distinct customers hold a business account?",
+      "gold_sql": "SELECT COUNT(DISTINCT customer_id) FROM accounts WHERE account_type = 'business'",
+      "gold_rows": 1
+    },
+    {
+      "id": "g39",
+      "question": "How many loans have a status of late?",
+      "gold_sql": "SELECT COUNT(*) FROM loans WHERE status = 'late'",
+      "gold_rows": 1
+    },
+    {
+      "id": "g40",
+      "question": "What is the total principal of personal loans per branch region?",
+      "gold_sql": "SELECT b.region, SUM(l.principal) FROM loans l JOIN branches b ON l.branch_id = b.branch_id WHERE l.loan_type = 'personal' GROUP BY b.region",
+      "gold_rows": 3
+    },
+    {
+      "id": "g41",
+      "question": "How many transactions per channel?",
+      "gold_sql": "SELECT channel, COUNT(*) FROM transactions GROUP BY channel",
+      "gold_rows": 3
+    },
+    {
+      "id": "g42",
+      "question": "What is the number of EUR accounts held by retail customers?",
+      "gold_sql": "SELECT COUNT(*) FROM accounts a JOIN customers c ON a.customer_id = c.customer_id WHERE a.currency = 'EUR' AND c.segment = 'retail'",
+      "gold_rows": 1
+    }
+  ],
+  "records": [
+    {
+      "id": "g01",
+      "mode": "semantic",
+      "question": "How many accounts are there?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT COUNT(*) \nFROM accounts\n) AS governed_q LIMIT 500",
+      "row_count": 1,
+      "rows": [
+        [
+          1500
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 1,
+      "elapsed_s": 2.65,
+      "correct": true
+    },
+    {
+      "id": "g01",
+      "mode": "plain",
+      "question": "How many accounts are there?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT COUNT(*) FROM accounts\n) AS governed_q LIMIT 500",
+      "row_count": 1,
+      "rows": [
+        [
+          1500
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 1,
+      "elapsed_s": 0.19,
+      "correct": true
+    },
+    {
+      "id": "g02",
+      "mode": "semantic",
+      "question": "How many customers are there?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT COUNT(*) FROM customers\n) AS governed_q LIMIT 500",
+      "row_count": 1,
+      "rows": [
+        [
+          1000
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 1,
+      "elapsed_s": 0.18,
+      "correct": true
+    },
+    {
+      "id": "g02",
+      "mode": "plain",
+      "question": "How many customers are there?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT COUNT(DISTINCT customer_id) FROM customers\n) AS governed_q LIMIT 500",
+      "row_count": 1,
+      "rows": [
+        [
+          1000
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 1,
+      "elapsed_s": 0.21,
+      "correct": true
+    },
+    {
+      "id": "g03",
+      "mode": "semantic",
+      "question": "How many branches are there?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT COUNT(*) FROM branches\n) AS governed_q LIMIT 500",
+      "row_count": 1,
+      "rows": [
+        [
+          8
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 1,
+      "elapsed_s": 0.16,
+      "correct": true
+    },
+    {
+      "id": "g03",
+      "mode": "plain",
+      "question": "How many branches are there?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT COUNT(*) \nFROM branches\n) AS governed_q LIMIT 500",
+      "row_count": 1,
+      "rows": [
+        [
+          8
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 1,
+      "elapsed_s": 0.17,
+      "correct": true
+    },
+    {
+      "id": "g04",
+      "mode": "semantic",
+      "question": "What is the total balance across all accounts?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT SUM(balance) FROM accounts\n) AS governed_q LIMIT 500",
+      "row_count": 1,
+      "rows": [
+        [
+          "374569168.85"
+        ]
+      ],
+      "reasons": [],
+      "repair_used": true,
+      "gold_row_count": 1,
+      "elapsed_s": 0.46,
+      "correct": true
+    },
+    {
+      "id": "g04",
+      "mode": "plain",
+      "question": "What is the total balance across all accounts?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT SUM(balance) FROM accounts\n) AS governed_q LIMIT 500",
+      "row_count": 1,
+      "rows": [
+        [
+          "374569168.85"
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 1,
+      "elapsed_s": 0.21,
+      "correct": true
+    },
+    {
+      "id": "g05",
+      "mode": "semantic",
+      "question": "What is the average account balance?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT AVG(balance) FROM accounts\n) AS governed_q LIMIT 500",
+      "row_count": 1,
+      "rows": [
+        [
+          249712.77923333336
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 1,
+      "elapsed_s": 0.19,
+      "correct": true
+    },
+    {
+      "id": "g05",
+      "mode": "plain",
+      "question": "What is the average account balance?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT AVG(balance) FROM accounts\n) AS governed_q LIMIT 500",
+      "row_count": 1,
+      "rows": [
+        [
+          249712.77923333336
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 1,
+      "elapsed_s": 0.2,
+      "correct": true
+    },
+    {
+      "id": "g06",
+      "mode": "semantic",
+      "question": "How many accounts are active?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT COUNT(*) \nFROM accounts \nWHERE status = 'active'\n) AS governed_q LIMIT 500",
+      "row_count": 1,
+      "rows": [
+        [
+          887
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 1,
+      "elapsed_s": 0.28,
+      "correct": true
+    },
+    {
+      "id": "g06",
+      "mode": "plain",
+      "question": "How many accounts are active?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT COUNT(*) \nFROM accounts \nWHERE status = 'active'\n) AS governed_q LIMIT 500",
+      "row_count": 1,
+      "rows": [
+        [
+          887
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 1,
+      "elapsed_s": 0.28,
+      "correct": true
+    },
+    {
+      "id": "g07",
+      "mode": "semantic",
+      "question": "How many accounts are dormant or closed?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT COUNT(*) \nFROM accounts \nWHERE status = 'inactive' OR status = 'closed'\n) AS governed_q LIMIT 500",
+      "row_count": 1,
+      "rows": [
+        [
+          285
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 1,
+      "elapsed_s": 0.34,
+      "correct": false
+    },
+    {
+      "id": "g07",
+      "mode": "plain",
+      "question": "How many accounts are dormant or closed?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT COUNT(DISTINCT account_id) \nFROM accounts \nWHERE status IN ('closed', 'dormant')\n) AS governed_q LIMIT 500",
+      "row_count": 1,
+      "rows": [
+        [
+          613
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 1,
+      "elapsed_s": 0.4,
+      "correct": true
+    },
+    {
+      "id": "g08",
+      "mode": "semantic",
+      "question": "How many accounts are in each currency?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT currency, COUNT(*) as num_accounts\nFROM accounts\nGROUP BY currency\n) AS governed_q LIMIT 500",
+      "row_count": 3,
+      "rows": [
+        [
+          "DZD",
+          503
+        ],
+        [
+          "EUR",
+          498
+        ],
+        [
+          "USD",
+          499
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 3,
+      "elapsed_s": 0.32,
+      "correct": true
+    },
+    {
+      "id": "g08",
+      "mode": "plain",
+      "question": "How many accounts are in each currency?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT currency, COUNT(*) AS num_accounts\nFROM accounts\nGROUP BY currency\n) AS governed_q LIMIT 500",
+      "row_count": 3,
+      "rows": [
+        [
+          "USD",
+          499
+        ],
+        [
+          "DZD",
+          503
+        ],
+        [
+          "EUR",
+          498
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 3,
+      "elapsed_s": 0.31,
+      "correct": true
+    },
+    {
+      "id": "g09",
+      "mode": "semantic",
+      "question": "What is the total balance per account type?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT account_type, SUM(balance) AS total_balance\nFROM accounts\nGROUP BY account_type\n) AS governed_q LIMIT 500",
+      "row_count": 3,
+      "rows": [
+        [
+          "checking",
+          "125079146.31"
+        ],
+        [
+          "business",
+          "132894828.81"
+        ],
+        [
+          "savings",
+          "116595193.73"
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 3,
+      "elapsed_s": 0.36,
+      "correct": true
+    },
+    {
+      "id": "g09",
+      "mode": "plain",
+      "question": "What is the total balance per account type?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT account_type, SUM(balance) AS total_balance\nFROM accounts\nGROUP BY account_type\n) AS governed_q LIMIT 500",
+      "row_count": 3,
+      "rows": [
+        [
+          "business",
+          "132894828.81"
+        ],
+        [
+          "savings",
+          "116595193.73"
+        ],
+        [
+          "checking",
+          "125079146.31"
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 3,
+      "elapsed_s": 0.36,
+      "correct": true
+    },
+    {
+      "id": "g10",
+      "mode": "semantic",
+      "question": "How many loans are there?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT loan_count FROM (SELECT COUNT(*) AS loan_count FROM loans) AS subquery\n) AS governed_q LIMIT 500",
+      "row_count": 1,
+      "rows": [
+        [
+          400
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 1,
+      "elapsed_s": 0.4,
+      "correct": true
+    },
+    {
+      "id": "g10",
+      "mode": "plain",
+      "question": "How many loans are there?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT COUNT(*) FROM loans\n) AS governed_q LIMIT 500",
+      "row_count": 1,
+      "rows": [
+        [
+          400
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 1,
+      "elapsed_s": 0.19,
+      "correct": true
+    },
+    {
+      "id": "g11",
+      "mode": "semantic",
+      "question": "What is the average loan principal?",
+      "status": "refused",
+      "sql": "SELECT average_principal FROM metrics WHERE metric = 'average_principal';",
+      "row_count": 0,
+      "rows": [],
+      "reasons": [
+        "unknown table metrics"
+      ],
+      "repair_used": false,
+      "gold_row_count": 1,
+      "elapsed_s": 0.27,
+      "correct": false
+    },
+    {
+      "id": "g11",
+      "mode": "plain",
+      "question": "What is the average loan principal?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT AVG(principal) FROM loans\n) AS governed_q LIMIT 500",
+      "row_count": 1,
+      "rows": [
+        [
+          143774.0422
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 1,
+      "elapsed_s": 0.23,
+      "correct": true
+    },
+    {
+      "id": "g12",
+      "mode": "semantic",
+      "question": "What is the total principal lent in mortgages?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT SUM(principal) FROM loans WHERE loan_type = 'mortgage'\n) AS governed_q LIMIT 500",
+      "row_count": 1,
+      "rows": [
+        [
+          "13655088.46"
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 1,
+      "elapsed_s": 0.31,
+      "correct": true
+    },
+    {
+      "id": "g12",
+      "mode": "plain",
+      "question": "What is the total principal lent in mortgages?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT SUM(loans.principal) \nFROM loans \nWHERE loans.loan_type = 'mortgage'\n) AS governed_q LIMIT 500",
+      "row_count": 1,
+      "rows": [
+        [
+          "13655088.46"
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 1,
+      "elapsed_s": 0.37,
+      "correct": true
+    },
+    {
+      "id": "g13",
+      "mode": "semantic",
+      "question": "How many loans are in default?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT COUNT(*) FROM loans WHERE status = 'default'\n) AS governed_q LIMIT 500",
+      "row_count": 1,
+      "rows": [
+        [
+          68
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 1,
+      "elapsed_s": 0.27,
+      "correct": true
+    },
+    {
+      "id": "g13",
+      "mode": "plain",
+      "question": "How many loans are in default?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT COUNT(*) \nFROM loans \nWHERE status = 'default'\n) AS governed_q LIMIT 500",
+      "row_count": 1,
+      "rows": [
+        [
+          68
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 1,
+      "elapsed_s": 0.29,
+      "correct": true
+    },
+    {
+      "id": "g14",
+      "mode": "semantic",
+      "question": "What is the default rate of loans?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT default_rate FROM (\n  SELECT AVG(CASE WHEN status = 'default' THEN 1.0 ELSE 0.0 END) AS default_rate\n  FROM loans\n) AS subquery\n) AS governed_q LIMIT 500",
+      "row_count": 1,
+      "rows": [
+        [
+          0.17
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 1,
+      "elapsed_s": 0.64,
+      "correct": true
+    },
+    {
+      "id": "g14",
+      "mode": "plain",
+      "question": "What is the default rate of loans?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT interest_rate FROM loans WHERE loan_type = 'default'\n) AS governed_q LIMIT 500",
+      "row_count": 0,
+      "rows": [],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 1,
+      "elapsed_s": 0.27,
+      "correct": false
+    },
+    {
+      "id": "g15",
+      "mode": "semantic",
+      "question": "How many loans are there per loan type?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT loan_type, COUNT(*) AS loan_count\nFROM loans\nGROUP BY loan_type\n) AS governed_q LIMIT 500",
+      "row_count": 4,
+      "rows": [
+        [
+          "auto",
+          99
+        ],
+        [
+          "mortgage",
+          96
+        ],
+        [
+          "sme",
+          100
+        ],
+        [
+          "personal",
+          105
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 4,
+      "elapsed_s": 0.35,
+      "correct": true
+    },
+    {
+      "id": "g15",
+      "mode": "plain",
+      "question": "How many loans are there per loan type?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT loan_type, COUNT(*) AS num_loans\nFROM loans\nGROUP BY loan_type\n) AS governed_q LIMIT 500",
+      "row_count": 4,
+      "rows": [
+        [
+          "sme",
+          100
+        ],
+        [
+          "mortgage",
+          96
+        ],
+        [
+          "personal",
+          105
+        ],
+        [
+          "auto",
+          99
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 4,
+      "elapsed_s": 0.36,
+      "correct": true
+    },
+    {
+      "id": "g16",
+      "mode": "semantic",
+      "question": "What is the average interest rate of auto loans?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT AVG(loans.interest_rate) \nFROM loans \nWHERE loan_type = 'auto'\n) AS governed_q LIMIT 500",
+      "row_count": 1,
+      "rows": [
+        [
+          0.07127575757575759
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 1,
+      "elapsed_s": 0.35,
+      "correct": true
+    },
+    {
+      "id": "g16",
+      "mode": "plain",
+      "question": "What is the average interest rate of auto loans?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT AVG(interest_rate) FROM loans WHERE loan_type = 'auto'\n) AS governed_q LIMIT 500",
+      "row_count": 1,
+      "rows": [
+        [
+          0.07127575757575759
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 1,
+      "elapsed_s": 0.3,
+      "correct": true
+    },
+    {
+      "id": "g17",
+      "mode": "semantic",
+      "question": "How many loans have a term of 240 months?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT COUNT(*) \nFROM loans \nWHERE term_months = 240\n) AS governed_q LIMIT 500",
+      "row_count": 1,
+      "rows": [
+        [
+          61
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 1,
+      "elapsed_s": 0.28,
+      "correct": true
+    },
+    {
+      "id": "g17",
+      "mode": "plain",
+      "question": "How many loans have a term of 240 months?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT COUNT(*) \nFROM loans \nWHERE term_months = 240\n) AS governed_q LIMIT 500",
+      "row_count": 1,
+      "rows": [
+        [
+          61
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 1,
+      "elapsed_s": 0.29,
+      "correct": true
+    },
+    {
+      "id": "g18",
+      "mode": "semantic",
+      "question": "How many customers are in each segment?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT segment, COUNT(*) as num_customers\nFROM customers\nGROUP BY segment\n) AS governed_q LIMIT 500",
+      "row_count": 3,
+      "rows": [
+        [
+          "retail",
+          315
+        ],
+        [
+          "private",
+          359
+        ],
+        [
+          "small_business",
+          326
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 3,
+      "elapsed_s": 0.41,
+      "correct": true
+    },
+    {
+      "id": "g18",
+      "mode": "plain",
+      "question": "How many customers are in each segment?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT segment, COUNT(*) as customer_count\nFROM customers\nGROUP BY segment\n) AS governed_q LIMIT 500",
+      "row_count": 3,
+      "rows": [
+        [
+          "retail",
+          315
+        ],
+        [
+          "private",
+          359
+        ],
+        [
+          "small_business",
+          326
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 3,
+      "elapsed_s": 0.34,
+      "correct": true
+    },
+    {
+      "id": "g19",
+      "mode": "semantic",
+      "question": "How many customers live in Oran?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT COUNT(*) \nFROM customers \nWHERE city = 'Oran'\n) AS governed_q LIMIT 500",
+      "row_count": 1,
+      "rows": [
+        [
+          130
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 1,
+      "elapsed_s": 0.29,
+      "correct": true
+    },
+    {
+      "id": "g19",
+      "mode": "plain",
+      "question": "How many customers live in Oran?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT COUNT(DISTINCT customer_id) \nFROM customers \nWHERE city = 'Oran'\n) AS governed_q LIMIT 500",
+      "row_count": 1,
+      "rows": [
+        [
+          130
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 1,
+      "elapsed_s": 0.36,
+      "correct": true
+    },
+    {
+      "id": "g20",
+      "mode": "semantic",
+      "question": "How many customers joined in 2020 or later?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT COUNT(*) \nFROM customers \nWHERE EXTRACT(YEAR FROM onboarded_date) >= 2020\n) AS governed_q LIMIT 500",
+      "row_count": 1,
+      "rows": [
+        [
+          496
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 1,
+      "elapsed_s": 0.41,
+      "correct": true
+    },
+    {
+      "id": "g20",
+      "mode": "plain",
+      "question": "How many customers joined in 2020 or later?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT COUNT(DISTINCT customer_id) \nFROM customers \nWHERE onboarded_date >= '2020-01-01'\n) AS governed_q LIMIT 500",
+      "row_count": 1,
+      "rows": [
+        [
+          496
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 1,
+      "elapsed_s": 0.43,
+      "correct": true
+    },
+    {
+      "id": "g21",
+      "mode": "semantic",
+      "question": "How many branches are in the West region?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT COUNT(*) \nFROM branches \nWHERE region = 'West'\n) AS governed_q LIMIT 500",
+      "row_count": 1,
+      "rows": [
+        [
+          3
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 1,
+      "elapsed_s": 0.26,
+      "correct": true
+    },
+    {
+      "id": "g21",
+      "mode": "plain",
+      "question": "How many branches are in the West region?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT COUNT(*) \nFROM branches \nWHERE region = 'West'\n) AS governed_q LIMIT 500",
+      "row_count": 1,
+      "rows": [
+        [
+          3
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 1,
+      "elapsed_s": 0.26,
+      "correct": true
+    },
+    {
+      "id": "g22",
+      "mode": "semantic",
+      "question": "Which city has the most branches? Give the count.",
+      "status": "answered",
+      "sql": "SELECT city, COUNT(*) as branch_count\nFROM branches\nGROUP BY city\nORDER BY branch_count DESC\nLIMIT 1;",
+      "row_count": 1,
+      "rows": [
+        [
+          "Algiers",
+          2
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 1,
+      "elapsed_s": 0.46,
+      "correct": true
+    },
+    {
+      "id": "g22",
+      "mode": "plain",
+      "question": "Which city has the most branches? Give the count.",
+      "status": "answered",
+      "sql": "SELECT city, COUNT(*) as branch_count\nFROM branches\nGROUP BY city\nORDER BY branch_count DESC\nLIMIT 1;",
+      "row_count": 1,
+      "rows": [
+        [
+          "Algiers",
+          2
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 1,
+      "elapsed_s": 0.47,
+      "correct": true
+    },
+    {
+      "id": "g23",
+      "mode": "semantic",
+      "question": "How many transactions are there?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT COUNT(*) FROM transactions\n) AS governed_q LIMIT 500",
+      "row_count": 1,
+      "rows": [
+        [
+          20000
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 1,
+      "elapsed_s": 0.22,
+      "correct": true
+    },
+    {
+      "id": "g23",
+      "mode": "plain",
+      "question": "How many transactions are there?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT COUNT(*) FROM transactions\n) AS governed_q LIMIT 500",
+      "row_count": 1,
+      "rows": [
+        [
+          20000
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 1,
+      "elapsed_s": 0.21,
+      "correct": true
+    },
+    {
+      "id": "g24",
+      "mode": "semantic",
+      "question": "What is the total transaction amount per transaction type?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT txn_type, SUM(amount) AS total_amount\nFROM transactions\nGROUP BY txn_type\n) AS governed_q LIMIT 500",
+      "row_count": 4,
+      "rows": [
+        [
+          "deposit",
+          "12630547.54"
+        ],
+        [
+          "withdrawal",
+          "-12559939.54"
+        ],
+        [
+          "card",
+          "-12414608.40"
+        ],
+        [
+          "transfer",
+          "12393457.14"
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 4,
+      "elapsed_s": 0.36,
+      "correct": true
+    },
+    {
+      "id": "g24",
+      "mode": "plain",
+      "question": "What is the total transaction amount per transaction type?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT txn_type, SUM(amount) AS total_amount\nFROM transactions\nGROUP BY txn_type\n) AS governed_q LIMIT 500",
+      "row_count": 4,
+      "rows": [
+        [
+          "deposit",
+          "12630547.54"
+        ],
+        [
+          "withdrawal",
+          "-12559939.54"
+        ],
+        [
+          "card",
+          "-12414608.40"
+        ],
+        [
+          "transfer",
+          "12393457.14"
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 4,
+      "elapsed_s": 0.36,
+      "correct": true
+    },
+    {
+      "id": "g25",
+      "mode": "semantic",
+      "question": "How many card transactions went through the ATM channel?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT COUNT(DISTINCT txn_id) \nFROM transactions \nWHERE amount < 0 AND channel = 'ATM' AND txn_type = 'card'\n) AS governed_q LIMIT 500",
+      "row_count": 1,
+      "rows": [
+        [
+          0
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 1,
+      "elapsed_s": 0.5,
+      "correct": false
+    },
+    {
+      "id": "g25",
+      "mode": "plain",
+      "question": "How many card transactions went through the ATM channel?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT COUNT(DISTINCT txn_id) \nFROM transactions \nWHERE channel = 'ATM' AND txn_type = 'CARD'\n) AS governed_q LIMIT 500",
+      "row_count": 1,
+      "rows": [
+        [
+          0
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 1,
+      "elapsed_s": 0.43,
+      "correct": false
+    },
+    {
+      "id": "g26",
+      "mode": "semantic",
+      "question": "How many transactions happened in 2022?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT COUNT(*) \nFROM transactions \nWHERE txn_date >= '2022-01-01' AND txn_date < '2023-01-01'\n) AS governed_q LIMIT 500",
+      "row_count": 1,
+      "rows": [
+        [
+          0
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 1,
+      "elapsed_s": 0.51,
+      "correct": true
+    },
+    {
+      "id": "g26",
+      "mode": "plain",
+      "question": "How many transactions happened in 2022?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT COUNT(DISTINCT txn_id) \nFROM transactions \nWHERE EXTRACT(YEAR FROM txn_date) = 2022\n) AS governed_q LIMIT 500",
+      "row_count": 1,
+      "rows": [
+        [
+          0
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 1,
+      "elapsed_s": 0.44,
+      "correct": true
+    },
+    {
+      "id": "g27",
+      "mode": "semantic",
+      "question": "What is the number of transactions per merchant category?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT merchant_category, COUNT(*) as num_transactions\nFROM transactions\nGROUP BY merchant_category\n) AS governed_q LIMIT 500",
+      "row_count": 7,
+      "rows": [
+        [
+          "grocery",
+          2939
+        ],
+        [
+          "fuel",
+          2838
+        ],
+        [
+          "retail",
+          2873
+        ],
+        [
+          "travel",
+          2828
+        ],
+        [
+          "health",
+          2887
+        ],
+        [
+          "dining",
+          2806
+        ],
+        [
+          "utilities",
+          2829
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 7,
+      "elapsed_s": 0.36,
+      "correct": true
+    },
+    {
+      "id": "g27",
+      "mode": "plain",
+      "question": "What is the number of transactions per merchant category?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT merchant_category, COUNT(*) as num_transactions\nFROM transactions\nGROUP BY merchant_category\n) AS governed_q LIMIT 500",
+      "row_count": 7,
+      "rows": [
+        [
+          "fuel",
+          2838
+        ],
+        [
+          "grocery",
+          2939
+        ],
+        [
+          "retail",
+          2873
+        ],
+        [
+          "travel",
+          2828
+        ],
+        [
+          "health",
+          2887
+        ],
+        [
+          "dining",
+          2806
+        ],
+        [
+          "utilities",
+          2829
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 7,
+      "elapsed_s": 0.38,
+      "correct": true
+    },
+    {
+      "id": "g28",
+      "mode": "semantic",
+      "question": "What is the largest single deposit amount?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT MAX(amount) FROM transactions WHERE txn_type = 'deposit'\n) AS governed_q LIMIT 500",
+      "row_count": 1,
+      "rows": [
+        [
+          "4999.53"
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 1,
+      "elapsed_s": 0.35,
+      "correct": true
+    },
+    {
+      "id": "g28",
+      "mode": "plain",
+      "question": "What is the largest single deposit amount?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT MAX(amount) \nFROM transactions \nWHERE txn_type = 'deposit'\n) AS governed_q LIMIT 500",
+      "row_count": 1,
+      "rows": [
+        [
+          "4999.53"
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 1,
+      "elapsed_s": 0.32,
+      "correct": true
+    },
+    {
+      "id": "g29",
+      "mode": "semantic",
+      "question": "How many accounts does each branch have? Show branch id and count.",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT \n    b.branch_id, \n    COUNT(a.account_id) AS account_count\nFROM \n    accounts a\nJOIN \n    branches b ON a.branch_id = b.branch_id\nGROUP BY \n    b.branch_id\n) AS governed_q LIMIT 500",
+      "row_count": 8,
+      "rows": [
+        [
+          1,
+          193
+        ],
+        [
+          2,
+          183
+        ],
+        [
+          3,
+          166
+        ],
+        [
+          4,
+          209
+        ],
+        [
+          5,
+          194
+        ],
+        [
+          6,
+          188
+        ],
+        [
+          7,
+          165
+        ],
+        [
+          8,
+          202
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 8,
+      "elapsed_s": 0.74,
+      "correct": true
+    },
+    {
+      "id": "g29",
+      "mode": "plain",
+      "question": "How many accounts does each branch have? Show branch id and count.",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT b.branch_id, COUNT(a.account_id) AS account_count\nFROM accounts a\nJOIN branches b ON a.branch_id = b.branch_id\nGROUP BY b.branch_id\n) AS governed_q LIMIT 500",
+      "row_count": 8,
+      "rows": [
+        [
+          1,
+          193
+        ],
+        [
+          2,
+          183
+        ],
+        [
+          3,
+          166
+        ],
+        [
+          4,
+          209
+        ],
+        [
+          5,
+          194
+        ],
+        [
+          6,
+          188
+        ],
+        [
+          7,
+          165
+        ],
+        [
+          8,
+          202
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 8,
+      "elapsed_s": 0.61,
+      "correct": true
+    },
+    {
+      "id": "g30",
+      "mode": "semantic",
+      "question": "What is the total principal of loans issued by Algiers Central?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT SUM(principal) FROM loans WHERE branch_id = 1\n) AS governed_q LIMIT 500",
+      "row_count": 1,
+      "rows": [
+        [
+          "6256120.02"
+        ]
+      ],
+      "reasons": [],
+      "repair_used": true,
+      "gold_row_count": 1,
+      "elapsed_s": 0.69,
+      "correct": true
+    },
+    {
+      "id": "g30",
+      "mode": "plain",
+      "question": "What is the total principal of loans issued by Algiers Central?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT SUM(loans.principal) \nFROM loans \nJOIN branches ON loans.branch_id = branches.branch_id \nWHERE branches.branch_name = 'Algiers Central'\n) AS governed_q LIMIT 500",
+      "row_count": 1,
+      "rows": [
+        [
+          "6256120.02"
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 1,
+      "elapsed_s": 0.52,
+      "correct": true
+    },
+    {
+      "id": "g31",
+      "mode": "semantic",
+      "question": "How many loans were issued by branches in the East region?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT COUNT(DISTINCT loans.loan_id) \nFROM loans \nJOIN branches ON loans.branch_id = branches.branch_id \nWHERE branches.region = 'East'\n) AS governed_q LIMIT 500",
+      "row_count": 1,
+      "rows": [
+        [
+          146
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 1,
+      "elapsed_s": 0.52,
+      "correct": true
+    },
+    {
+      "id": "g31",
+      "mode": "plain",
+      "question": "How many loans were issued by branches in the East region?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT COUNT(DISTINCT loan_id) \nFROM loans \nWHERE branch_id IN (SELECT branch_id FROM branches WHERE region = 'East')\n) AS governed_q LIMIT 500",
+      "row_count": 1,
+      "rows": [
+        [
+          146
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 1,
+      "elapsed_s": 0.34,
+      "correct": true
+    },
+    {
+      "id": "g32",
+      "mode": "semantic",
+      "question": "What is the total balance of accounts held by private segment customers?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT SUM(accounts.balance) AS total_balance\nFROM accounts\nJOIN customers ON accounts.customer_id = customers.customer_id\nWHERE customers.segment = 'private'\n) AS governed_q LIMIT 500",
+      "row_count": 1,
+      "rows": [
+        [
+          "131569471.28"
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 1,
+      "elapsed_s": 0.38,
+      "correct": true
+    },
+    {
+      "id": "g32",
+      "mode": "plain",
+      "question": "What is the total balance of accounts held by private segment customers?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT SUM(balance) \nFROM accounts \nWHERE customer_id IN (SELECT customer_id FROM customers WHERE segment = 'private') \nAND status = 'active'\n) AS governed_q LIMIT 500",
+      "row_count": 1,
+      "rows": [
+        [
+          "77216924.20"
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 1,
+      "elapsed_s": 0.37,
+      "correct": false
+    },
+    {
+      "id": "g33",
+      "mode": "semantic",
+      "question": "How many accounts belong to customers living in Constantine?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT COUNT(DISTINCT accounts.account_id) \nFROM accounts \nJOIN customers ON accounts.customer_id = customers.customer_id \nWHERE customers.city = 'Constantine'\n) AS governed_q LIMIT 500",
+      "row_count": 1,
+      "rows": [
+        [
+          176
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 1,
+      "elapsed_s": 0.37,
+      "correct": true
+    },
+    {
+      "id": "g33",
+      "mode": "plain",
+      "question": "How many accounts belong to customers living in Constantine?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT COUNT(DISTINCT account_id) \nFROM accounts \nJOIN customers ON accounts.customer_id = customers.customer_id \nWHERE customers.city = 'Constantine'\n) AS governed_q LIMIT 500",
+      "row_count": 1,
+      "rows": [
+        [
+          176
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 1,
+      "elapsed_s": 0.35,
+      "correct": true
+    },
+    {
+      "id": "g34",
+      "mode": "semantic",
+      "question": "What is the default rate of loans per customer segment?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT \n  customers.segment, \n  AVG(CASE WHEN loans.status = 'default' THEN 1.0 ELSE 0.0 END) AS default_rate\nFROM \n  customers\nJOIN \n  loans ON customers.customer_id = loans.customer_id\nGROUP BY \n  customers.segment\n) AS governed_q LIMIT 500",
+      "row_count": 3,
+      "rows": [
+        [
+          "retail",
+          0.18018018018018017
+        ],
+        [
+          "private",
+          0.16312056737588654
+        ],
+        [
+          "small_business",
+          0.16891891891891891
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 3,
+      "elapsed_s": 0.65,
+      "correct": true
+    },
+    {
+      "id": "g34",
+      "mode": "plain",
+      "question": "What is the default rate of loans per customer segment?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT loan_type, AVG(interest_rate) AS default_rate \nFROM loans \nGROUP BY loan_type, customer_id \nORDER BY loan_type, customer_id\n) AS governed_q LIMIT 500",
+      "row_count": 381,
+      "rows": [
+        [
+          "auto",
+          0.0384
+        ],
+        [
+          "auto",
+          0.0635
+        ],
+        [
+          "auto",
+          0.04965
+        ],
+        [
+          "auto",
+          0.0589
+        ],
+        [
+          "auto",
+          0.0812
+        ],
+        [
+          "auto",
+          0.0254
+        ],
+        [
+          "auto",
+          0.0804
+        ],
+        [
+          "auto",
+          0.0416
+        ],
+        [
+          "auto",
+          0.0546
+        ],
+        [
+          "auto",
+          0.114
+        ],
+        [
+          "auto",
+          0.0738
+        ],
+        [
+          "auto",
+          0.0759
+        ],
+        [
+          "auto",
+          0.0387
+        ],
+        [
+          "auto",
+          0.1024
+        ],
+        [
+          "auto",
+          0.1006
+        ],
+        [
+          "auto",
+          0.1091
+        ],
+        [
+          "auto",
+          0.0844
+        ],
+        [
+          "auto",
+          0.0432
+        ],
+        [
+          "auto",
+          0.0434
+        ],
+        [
+          "auto",
+          0.0599
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 3,
+      "elapsed_s": 0.38,
+      "correct": false
+    },
+    {
+      "id": "g35",
+      "mode": "semantic",
+      "question": "What is the total amount of withdrawals on dormant accounts?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT SUM(accounts.balance) AS total_withdrawals\nFROM accounts\nWHERE status = 'dormant' AND account_type = 'checking'\n) AS governed_q LIMIT 500",
+      "row_count": 1,
+      "rows": [
+        [
+          "28502402.77"
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 1,
+      "elapsed_s": 0.35,
+      "correct": false
+    },
+    {
+      "id": "g35",
+      "mode": "plain",
+      "question": "What is the total amount of withdrawals on dormant accounts?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT SUM(t.amount) \nFROM transactions t \nJOIN accounts a ON t.account_id = a.account_id \nWHERE a.status = 'dormant' AND t.txn_type = 'withdrawal'\n) AS governed_q LIMIT 500",
+      "row_count": 1,
+      "rows": [
+        [
+          "-2836879.87"
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 1,
+      "elapsed_s": 0.46,
+      "correct": true
+    },
+    {
+      "id": "g36",
+      "mode": "semantic",
+      "question": "How many accounts have a negative balance?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT COUNT(*) \nFROM accounts \nWHERE balance < 0\n) AS governed_q LIMIT 500",
+      "row_count": 1,
+      "rows": [
+        [
+          2
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 1,
+      "elapsed_s": 0.21,
+      "correct": true
+    },
+    {
+      "id": "g36",
+      "mode": "plain",
+      "question": "How many accounts have a negative balance?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT COUNT(*) \nFROM accounts \nWHERE balance < 0\n) AS governed_q LIMIT 500",
+      "row_count": 1,
+      "rows": [
+        [
+          2
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 1,
+      "elapsed_s": 0.2,
+      "correct": true
+    },
+    {
+      "id": "g37",
+      "mode": "semantic",
+      "question": "Which account type has the highest average balance?",
+      "status": "answered",
+      "sql": "SELECT account_type, AVG(balance) AS avg_balance\nFROM accounts\nGROUP BY account_type\nORDER BY avg_balance DESC\nLIMIT 1;",
+      "row_count": 1,
+      "rows": [
+        [
+          "business",
+          256553.72357142856
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 1,
+      "elapsed_s": 0.34,
+      "correct": false
+    },
+    {
+      "id": "g37",
+      "mode": "plain",
+      "question": "Which account type has the highest average balance?",
+      "status": "answered",
+      "sql": "SELECT account_type, AVG(balance) AS avg_balance\nFROM accounts\nGROUP BY account_type\nORDER BY avg_balance DESC\nLIMIT 1;",
+      "row_count": 1,
+      "rows": [
+        [
+          "business",
+          256553.72357142856
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 1,
+      "elapsed_s": 0.35,
+      "correct": false
+    },
+    {
+      "id": "g38",
+      "mode": "semantic",
+      "question": "How many distinct customers hold a business account?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT COUNT(DISTINCT customers.customer_id) \nFROM accounts \nJOIN customers ON accounts.customer_id = customers.customer_id \nWHERE accounts.account_type = 'business'\n) AS governed_q LIMIT 500",
+      "row_count": 1,
+      "rows": [
+        [
+          415
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 1,
+      "elapsed_s": 0.42,
+      "correct": true
+    },
+    {
+      "id": "g38",
+      "mode": "plain",
+      "question": "How many distinct customers hold a business account?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT COUNT(DISTINCT customer_id) \nFROM accounts \nWHERE account_type = 'Business'\n) AS governed_q LIMIT 500",
+      "row_count": 1,
+      "rows": [
+        [
+          0
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 1,
+      "elapsed_s": 0.26,
+      "correct": false
+    },
+    {
+      "id": "g39",
+      "mode": "semantic",
+      "question": "How many loans have a status of late?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT COUNT(*) \nFROM loans \nWHERE status = 'late'\n) AS governed_q LIMIT 500",
+      "row_count": 1,
+      "rows": [
+        [
+          64
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 1,
+      "elapsed_s": 0.22,
+      "correct": true
+    },
+    {
+      "id": "g39",
+      "mode": "plain",
+      "question": "How many loans have a status of late?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT COUNT(*) \nFROM loans \nWHERE status = 'late'\n) AS governed_q LIMIT 500",
+      "row_count": 1,
+      "rows": [
+        [
+          64
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 1,
+      "elapsed_s": 0.21,
+      "correct": true
+    },
+    {
+      "id": "g40",
+      "mode": "semantic",
+      "question": "What is the total principal of personal loans per branch region?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT \n    b.branch_name, \n    b.region, \n    SUM(l.principal) AS total_principal\nFROM \n    branches b\nJOIN \n    loans l ON b.branch_id = l.branch_id\nWHERE \n    l.loan_type = 'personal'\nGROUP BY \n    b.branch_name, b.region\n) AS governed_q LIMIT 500",
+      "row_count": 8,
+      "rows": [
+        [
+          "Sidi Bel Abbes Campus",
+          "West",
+          "1317103.24"
+        ],
+        [
+          "Oran Downtown",
+          "West",
+          "2468747.59"
+        ],
+        [
+          "Annaba Port",
+          "East",
+          "2537169.21"
+        ],
+        [
+          "Setif Market",
+          "East",
+          "1204071.39"
+        ],
+        [
+          "Tlemcen Gate",
+          "West",
+          "2638194.37"
+        ],
+        [
+          "Algiers Central",
+          "Centre",
+          "1105133.14"
+        ],
+        [
+          "Algiers Bab Ezzouar",
+          "Centre",
+          "2340355.37"
+        ],
+        [
+          "Constantine Main",
+          "East",
+          "1026427.37"
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 3,
+      "elapsed_s": 0.69,
+      "correct": false
+    },
+    {
+      "id": "g40",
+      "mode": "plain",
+      "question": "What is the total principal of personal loans per branch region?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT SUM(loans.principal) AS total_principal\nFROM loans\nJOIN branches ON loans.branch_id = branches.branch_id\nJOIN customers ON loans.customer_id = customers.customer_id\nJOIN accounts ON loans.customer_id = accounts.customer_id\nWHERE loans.loan_type = 'Personal' AND accounts.account_type = 'Personal'\n) AS governed_q LIMIT 500",
+      "row_count": 1,
+      "rows": [
+        [
+          null
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 3,
+      "elapsed_s": 0.64,
+      "correct": false
+    },
+    {
+      "id": "g41",
+      "mode": "semantic",
+      "question": "How many transactions per channel?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT channel, COUNT(*) as num_transactions\nFROM transactions\nGROUP BY channel\n) AS governed_q LIMIT 500",
+      "row_count": 3,
+      "rows": [
+        [
+          "online",
+          6796
+        ],
+        [
+          "atm",
+          6617
+        ],
+        [
+          "branch",
+          6587
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 3,
+      "elapsed_s": 0.24,
+      "correct": true
+    },
+    {
+      "id": "g41",
+      "mode": "plain",
+      "question": "How many transactions per channel?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT channel, COUNT(*) as num_transactions\nFROM transactions\nGROUP BY channel\n) AS governed_q LIMIT 500",
+      "row_count": 3,
+      "rows": [
+        [
+          "online",
+          6796
+        ],
+        [
+          "branch",
+          6587
+        ],
+        [
+          "atm",
+          6617
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 3,
+      "elapsed_s": 0.24,
+      "correct": true
+    },
+    {
+      "id": "g42",
+      "mode": "semantic",
+      "question": "What is the number of EUR accounts held by retail customers?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT COUNT(DISTINCT accounts.account_id) \nFROM accounts \nJOIN customers ON accounts.customer_id = customers.customer_id \nWHERE accounts.currency = 'EUR' AND customers.segment = 'retail'\n) AS governed_q LIMIT 500",
+      "row_count": 1,
+      "rows": [
+        [
+          166
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 1,
+      "elapsed_s": 0.43,
+      "correct": true
+    },
+    {
+      "id": "g42",
+      "mode": "plain",
+      "question": "What is the number of EUR accounts held by retail customers?",
+      "status": "answered",
+      "sql": "SELECT * FROM (SELECT COUNT(DISTINCT account_id) \nFROM accounts \nWHERE currency = 'EUR' AND account_type = 'Retail' AND customer_id IN (SELECT customer_id FROM customers WHERE segment = 'Retail')\n) AS governed_q LIMIT 500",
+      "row_count": 1,
+      "rows": [
+        [
+          0
+        ]
+      ],
+      "reasons": [],
+      "repair_used": false,
+      "gold_row_count": 1,
+      "elapsed_s": 0.45,
+      "correct": false
+    }
+  ]
+}

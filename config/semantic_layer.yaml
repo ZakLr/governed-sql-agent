@@ -1,0 +1,93 @@
+# Semantic layer: business meaning for the bank warehouse (synthetic data).
+# sensitivity: none | pii (personal data, never shown to any role) | credit (risk role only)
+tables:
+  branches:
+    description: bank branches; one row per branch
+    synonyms: [branch, branches, office, location, site]
+    columns:
+      branch_id: {description: branch key, synonyms: [branch number], sensitivity: none}
+      branch_name: {description: branch display name, synonyms: [name], sensitivity: none}
+      city: {description: city of the branch, synonyms: [town], sensitivity: none}
+      region: {description: region is Centre, East or West, synonyms: [area], sensitivity: none}
+      opened_year: {description: year the branch opened, synonyms: [opening year], sensitivity: none}
+  customers:
+    description: bank customers; one row per customer
+    synonyms: [customer, customers, client, clients, people]
+    columns:
+      customer_id: {description: customer key, synonyms: [client id], sensitivity: none}
+      full_name: {description: customer full name, synonyms: [name], sensitivity: pii}
+      national_id: {description: national identity number, synonyms: [id number], sensitivity: pii}
+      email: {description: contact email, synonyms: [mail], sensitivity: pii}
+      phone: {description: contact phone, synonyms: [mobile, telephone], sensitivity: pii}
+      date_of_birth: {description: birth date, synonyms: [birthday, age], sensitivity: pii}
+      city: {description: city of residence, synonyms: [town], sensitivity: none}
+      segment: {description: retail, small_business or private, synonyms: [type, category], sensitivity: none}
+      branch_id: {description: home branch of the customer, synonyms: [branch], sensitivity: none}
+      onboarded_date: {description: date the customer joined, synonyms: [joined, signup date], sensitivity: none}
+  accounts:
+    description: bank accounts; a customer can hold several
+    synonyms: [account, accounts, deposit account]
+    columns:
+      account_id: {description: account key, synonyms: [account number], sensitivity: none}
+      customer_id: {description: owner, joins to customers, synonyms: [client], sensitivity: none}
+      branch_id: {description: branch where the account was opened, synonyms: [branch], sensitivity: none}
+      account_type: {description: checking, savings or business, synonyms: [type, kind], sensitivity: none}
+      currency: {description: DZD, EUR or USD, synonyms: [money, denomination], sensitivity: none}
+      opened_date: {description: date opened, synonyms: [opening date], sensitivity: none}
+      balance: {description: current balance in account currency, synonyms: [money in account, funds], sensitivity: none}
+      status: {description: active, dormant or closed, synonyms: [state], sensitivity: none}
+  loans:
+    description: loans; one row per loan
+    synonyms: [loan, loans, credit, lending, borrowing]
+    columns:
+      loan_id: {description: loan key, synonyms: [loan number], sensitivity: none}
+      customer_id: {description: borrower, joins to customers, synonyms: [client], sensitivity: none}
+      branch_id: {description: branch that issued the loan, synonyms: [branch], sensitivity: none}
+      loan_type: {description: mortgage, auto, personal or sme, synonyms: [type, kind], sensitivity: none}
+      principal: {description: amount lent, synonyms: [amount, size, loan amount], sensitivity: none}
+      interest_rate: {description: annual rate as a fraction (0.05 = 5 percent), synonyms: [rate, interest], sensitivity: none}
+      term_months: {description: loan length in months, synonyms: [term, duration], sensitivity: none}
+      start_date: {description: loan start date, synonyms: [started, date], sensitivity: none}
+      status: {description: current, late, closed or default, synonyms: [state], sensitivity: none}
+      credit_score: {description: credit score 300 to 850, synonyms: [score, rating], sensitivity: credit}
+  transactions:
+    description: account transactions; amounts are negative for withdrawals and card payments
+    synonyms: [transaction, transactions, payment, payments, movement, activity]
+    columns:
+      txn_id: {description: transaction key, synonyms: [id], sensitivity: none}
+      account_id: {description: account of the transaction, joins to accounts, synonyms: [account], sensitivity: none}
+      txn_date: {description: transaction date, synonyms: [date, when], sensitivity: none}
+      amount: {description: signed amount, synonyms: [value, sum], sensitivity: none}
+      txn_type: {description: deposit, withdrawal, transfer or card, synonyms: [type, kind], sensitivity: none}
+      channel: {description: branch, online or atm, synonyms: [way, method], sensitivity: none}
+      merchant_category: {description: spending category for card payments, synonyms: [category, merchant], sensitivity: none}
+
+joins:
+  - [accounts.customer_id, customers.customer_id]
+  - [accounts.branch_id, branches.branch_id]
+  - [loans.customer_id, customers.customer_id]
+  - [loans.branch_id, branches.branch_id]
+  - [customers.branch_id, branches.branch_id]
+  - [transactions.account_id, accounts.account_id]
+
+metrics:
+  - name: total_balance
+    description: sum of account balances
+    synonyms: [balance, total balance, deposits, money held]
+    sql: SUM(accounts.balance)
+  - name: loan_count
+    description: number of loans
+    synonyms: [number of loans, how many loans]
+    sql: COUNT(loans.loan_id)
+  - name: average_principal
+    description: average loan amount
+    synonyms: [average loan, mean loan size, average amount]
+    sql: AVG(loans.principal)
+  - name: default_rate
+    description: share of loans in default status, as a fraction
+    synonyms: [default rate, defaults, bad loans]
+    sql: AVG(CASE WHEN loans.status = 'default' THEN 1.0 ELSE 0.0 END)
+  - name: transaction_volume
+    description: sum of transaction amounts, card and withdrawals negative
+    synonyms: [volume, total transactions, spending]
+    sql: SUM(transactions.amount)

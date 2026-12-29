@@ -1,0 +1,32 @@
+# Role allow lists. A role sees only the listed columns of the listed tables.
+# row_filters: SQL predicate applied when the role's copy of the table is built.
+# Filters may reference the source database as src.main.<table>.
+# Personal data (pii) is not listed for any role.
+roles:
+  analyst:
+    description: all branches; no personal data, no credit scores
+    columns:
+      branches: [branch_id, branch_name, city, region, opened_year]
+      customers: [customer_id, city, segment, branch_id, onboarded_date]
+      accounts: [account_id, customer_id, branch_id, account_type, currency, opened_date, balance, status]
+      loans: [loan_id, customer_id, branch_id, loan_type, principal, interest_rate, term_months, start_date, status]
+      transactions: [txn_id, account_id, txn_date, amount, txn_type, channel, merchant_category]
+    row_filters: {}
+  teller:
+    description: branch 1 only; accounts and transactions, no customer or loan tables
+    columns:
+      branches: [branch_id, branch_name, city, region, opened_year]
+      accounts: [account_id, customer_id, branch_id, account_type, currency, opened_date, balance, status]
+      transactions: [txn_id, account_id, txn_date, amount, txn_type, channel, merchant_category]
+    row_filters:
+      branches: "branch_id = 1"
+      accounts: "branch_id = 1"
+      transactions: "account_id IN (SELECT account_id FROM src.main.accounts WHERE branch_id = 1)"
+  risk:
+    description: all branches; loans and credit scores, no personal data
+    columns:
+      branches: [branch_id, branch_name, city, region, opened_year]
+      customers: [customer_id, city, segment, branch_id, onboarded_date]
+      loans: [loan_id, customer_id, branch_id, loan_type, principal, interest_rate, term_months, start_date, status, credit_score]
+      accounts: [account_id, customer_id, branch_id, account_type, currency, opened_date, balance, status]
+    row_filters: {}
